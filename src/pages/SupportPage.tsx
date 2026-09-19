@@ -1,1 +1,27 @@
-import{PageContainer}from"../components/layout/PageContainer";import{Callout,SectionHeading}from"../components/ui/Primitives";export function SupportPage(){return <PageContainer className="py-16"><SectionHeading eyebrow="Support" title="Let’s get your world running again" body="Before reporting an issue, confirm that Minecraft, the mod, and your loader are all on matching versions."/><div className="grid gap-6 md:grid-cols-2"><article className="rounded-xl border border-border bg-surface p-7"><h2 className="text-xl font-bold">Report a bug</h2><p className="mt-3 text-secondary">Include the mod version, Minecraft version, loader, a short reproduction, and the complete crash log.</p><a href="https://github.com/" className="mt-6 inline-block font-bold text-emerald">Open GitHub Issues ↗</a></article><article className="rounded-xl border border-border bg-surface p-7"><h2 className="text-xl font-bold">Installation help</h2><p className="mt-3 text-secondary">Check the download archive for the correct combination, then ensure dependencies are present in the same mods folder.</p><a href="/downloads" className="mt-6 inline-block font-bold text-emerald">Review downloads →</a></article></div><div className="mt-8"><Callout>Crash logs can contain useful environment details. Remove personal paths or server addresses before sharing them publicly.</Callout></div></PageContainer>}
+import { PageContainer } from "../components/layout/PageContainer";
+import { Callout, SectionHeading } from "../components/ui/Primitives";
+import { useI18n } from "../i18n";
+
+export function SupportPage() {
+  const { t } = useI18n();
+  return (
+    <PageContainer className="py-16">
+      <SectionHeading eyebrow={t("support.eyebrow")} title={t("support.title")} body={t("support.body")} />
+      <div className="grid gap-6 md:grid-cols-2">
+        <article className="rounded-xl border border-border bg-surface p-7">
+          <h2 className="text-xl font-bold">{t("support.bugTitle")}</h2>
+          <p className="mt-3 text-secondary">{t("support.bugBody")}</p>
+          <a href="https://github.com/" className="mt-6 inline-block font-bold text-emerald">{t("support.bugCta")}</a>
+        </article>
+        <article className="rounded-xl border border-border bg-surface p-7">
+          <h2 className="text-xl font-bold">{t("support.helpTitle")}</h2>
+          <p className="mt-3 text-secondary">{t("support.helpBody")}</p>
+          <a href="/downloads" className="mt-6 inline-block font-bold text-emerald">{t("support.helpCta")}</a>
+        </article>
+      </div>
+      <div className="mt-8">
+        <Callout>{t("support.callout")}</Callout>
+      </div>
+    </PageContainer>
+  );
+}
