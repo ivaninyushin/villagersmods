@@ -15,7 +15,7 @@ export function ModPage() {
   return (
     <>
       <section className="relative min-h-[520px] overflow-hidden border-b border-border">
-        <img src={mod.image} alt={`${mod.name} mod world`} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={mod.image} alt={`${mod.name} mod world`} className={`absolute inset-0 h-full w-full ${mod.slug === "ruby-items" ? "object-contain p-16 opacity-70" : "object-cover"}`} />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
         <PageContainer className="relative flex min-h-[520px] items-center py-16">
           <div className="max-w-2xl">
@@ -45,6 +45,18 @@ export function ModPage() {
             ))}
           </div>
         </section>
+        {mod.screenshots && mod.screenshots.length > 0 && (
+          <section className="pt-20">
+            <SectionHeading eyebrow={t("gallery.eyebrow")} title={t("gallery.title")} body={t("gallery.body")} />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {mod.screenshots.map((screenshot, index) => (
+                <figure key={screenshot.src} className={`group overflow-hidden rounded-lg border border-border bg-surface ${index < 2 ? "lg:col-span-2" : ""}`}>
+                  <img src={screenshot.src} alt={text(screenshot.alt)} loading="lazy" className="aspect-video h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
         <section className="pt-20">
           <SectionHeading eyebrow={t("compat.eyebrow")} title={t("compat.title")} />
           <div className="flex flex-wrap gap-3">

@@ -8,7 +8,9 @@ export function ModCard({ mod }: { mod: Mod }) {
   const text = useText();
   return (
     <article className="stone group overflow-hidden rounded-xl border border-border bg-surface transition hover:-translate-y-1 hover:border-emerald/60">
-      <img src={mod.image} alt="" loading="lazy" className="aspect-[16/8] w-full object-cover opacity-85" />
+      <div className="grid aspect-[16/8] place-items-center overflow-hidden bg-[radial-gradient(circle_at_center,#3b0811,#080b0d_70%)]">
+        <img src={mod.image} alt="" loading="lazy" className={`h-full w-full ${mod.slug === "ruby-items" ? "object-contain p-5" : "object-cover opacity-85"}`} />
+      </div>
       <div className="p-6">
         <div className="mb-3 flex flex-wrap gap-2">
           {mod.categories.map((c) => (
@@ -50,7 +52,7 @@ export function ReleaseCard({ mod, release }: { mod: Mod; release: ModRelease })
       <span>{release.minecraftVersion}</span>
       <Badge tone="diamond">{release.loader}</Badge>
       <Badge tone={release.releaseType === "stable" ? "emerald" : "gold"}>{t(`type.${release.releaseType}`)}</Badge>
-      <time className="text-secondary">{release.releaseDate}</time>
+      {release.releaseDate ? <time className="text-secondary">{release.releaseDate}</time> : <span className="text-secondary">—</span>}
       <Button href={release.downloadUrl} className="min-h-10 px-4 py-2">{t("release.download")}</Button>
     </article>
   );

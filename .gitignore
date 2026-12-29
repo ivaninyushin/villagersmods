@@ -1,4 +1,11 @@
 node_modules/
 dist/
-.env*
+.vite/
+coverage/
+.sites-runtime/
+.env
+.env.*
+!.env.example
 *.log
+Thumbs.db
+.DS_Store

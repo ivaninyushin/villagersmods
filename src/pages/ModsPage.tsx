@@ -43,13 +43,15 @@ export function ModsPage() {
           {t("filter.search")}
           <input value={q} onChange={(e) => setQ(e.target.value)} className="mt-2 w-full rounded border border-border bg-background px-3 py-3 text-primary" placeholder={t("filter.searchPlaceholder")} />
         </label>
-        {selectField("filter.version", version, setVersion, [["All", t("filter.all")], ["1.21.1", "1.21.1"], ["1.20.1", "1.20.1"]])}
-        {selectField("filter.loader", loader, setLoader, [["All", t("filter.all")], ["NeoForge", "NeoForge"], ["Fabric", "Fabric"]])}
+        {selectField("filter.version", version, setVersion, [["All", t("filter.all")], ...Array.from(new Set(mods.flatMap((m) => m.minecraftVersions))).map((v) => [v, v] as [string, string])])}
+        {selectField("filter.loader", loader, setLoader, [["All", t("filter.all")], ...Array.from(new Set(mods.flatMap((m) => m.loaders))).map((v) => [v, v] as [string, string])])}
         {selectField("filter.category", category, setCategory, [
           ["All", t("filter.all")],
-          ["Technology", t("cat.Technology")],
+          ["Creatures", t("cat.Creatures")],
+          ["Bosses", t("cat.Bosses")],
+          ["Combat", t("cat.Combat")],
           ["Mining", t("cat.Mining")],
-          ["Dimensions", t("cat.Dimensions")],
+          ["Equipment", t("cat.Equipment")],
           ["Exploration", t("cat.Exploration")],
         ])}
       </div>

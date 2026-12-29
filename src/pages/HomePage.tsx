@@ -1,7 +1,4 @@
-import { Link } from "react-router";
 import hero from "../assets/backgrounds/dmm-hero-emerald-world.png";
-import tech from "../assets/backgrounds/dmm-content-tech-workshop.png";
-import explore from "../assets/backgrounds/dmm-content-exploration-world.png";
 import { PageContainer } from "../components/layout/PageContainer";
 import { ModGrid } from "../components/mods/ModComponents";
 import { Button, SectionHeading } from "../components/ui/Primitives";
@@ -36,20 +33,6 @@ export function HomePage() {
           <SectionHeading eyebrow={t("featured.eyebrow")} title={t("featured.title")} body={t("featured.body")} />
           <ModGrid mods={mods} />
         </section>
-        <section className="grid overflow-hidden rounded-xl border border-border bg-surface lg:grid-cols-2">
-          <div className="p-8 sm:p-12">
-            <SectionHeading eyebrow={t("tech.eyebrow")} title={t("tech.title")} body={t("tech.body")} />
-            <Link to="/mods/dimensional-machines" className="font-bold text-emerald">{t("tech.cta")}</Link>
-          </div>
-          <img src={tech} alt="Voxel technology workshop with glowing machinery" loading="lazy" className="h-full min-h-72 w-full object-cover" />
-        </section>
-        <section className="grid overflow-hidden rounded-xl border border-border bg-surface lg:grid-cols-2">
-          <img src={explore} alt="Emerald fantasy world with floating islands" loading="lazy" className="h-full min-h-72 w-full object-cover lg:order-1" />
-          <div className="p-8 sm:p-12 lg:order-2">
-            <SectionHeading eyebrow={t("explore.eyebrow")} title={t("explore.title")} body={t("explore.body")} />
-            <Link to="/mods/emerald-frontiers" className="font-bold text-emerald">{t("explore.cta")}</Link>
-          </div>
-        </section>
         <section className="py-24">
           <SectionHeading eyebrow={t("latest.eyebrow")} title={t("latest.title")} />
           {allReleases.slice(0, 3).map(({ mod, release }) => (
@@ -62,7 +45,7 @@ export function HomePage() {
                   {t("home.minecraft")} {release.minecraftVersion} · {release.loader}
                 </p>
               </div>
-              <time className="text-secondary">{release.releaseDate}</time>
+              {release.releaseDate && <time className="text-secondary">{release.releaseDate}</time>}
             </div>
           ))}
         </section>

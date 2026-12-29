@@ -35,7 +35,7 @@ export function DownloadsPage() {
       <p className="mt-4 max-w-2xl text-secondary">{t("dl.body")}</p>
       <div className="my-10 grid gap-3 rounded-xl border border-border bg-surface p-4 md:grid-cols-3">
         {selectField("dl.mod", mod, setMod, [["All", t("filter.all")], ...mods.map((m) => [m.slug, m.name] as [string, string])])}
-        {selectField("filter.loader", loader, setLoader, [["All", t("filter.all")], ["NeoForge", "NeoForge"], ["Fabric", "Fabric"]])}
+        {selectField("filter.loader", loader, setLoader, [["All", t("filter.all")], ...Array.from(new Set(mods.flatMap((m) => m.loaders))).map((v) => [v, v] as [string, string])])}
         {selectField("dl.releaseType", type, setType, [["All", t("filter.all")], ["stable", t("type.stable")], ["beta", t("type.beta")]])}
       </div>
       <DownloadTable rows={rows} />

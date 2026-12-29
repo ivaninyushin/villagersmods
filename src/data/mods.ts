@@ -1,5 +1,118 @@
-import type{Mod}from"../types/mod";import diamond from"../assets/backgrounds/dmm-content-diamond-showcase.png";import tech from"../assets/backgrounds/dmm-content-tech-workshop.png";import explore from"../assets/backgrounds/dmm-content-exploration-world.png";
-const L=(en:string,fi:string)=>({en,fi});
-const release=(version:string,minecraftVersion:string,loader:"NeoForge"|"Fabric",releaseDate:string,changelog:[string,string][])=>({version,minecraftVersion,loader,releaseType:"stable" as const,releaseDate,downloadUrl:"#download",changelog:changelog.map(([en,fi])=>L(en,fi))});
-export const mods:Mod[]=[{slug:"deep-miners-magic",name:"Deep Miner's Magic",tagline:L("Turn every expedition into an enchanted engineering problem.","Muunna jokainen ekspediteetti taikaiseksi insinööristehtäväksi."),shortDescription:L("Arcane mining tools, crystalline ores, and underground progression.","Mystiset kaivostyökalut, kristallimalmit ja maanalainen kehitys."),description:L("Deep Miner's Magic expands the quiet spaces beneath your world with ores, tools, rituals, and machinery designed to reward deliberate exploration.","Deep Miner's Magic laajentaa maailmasi hiljaisia alamaailmoja malmeilla, työkaluilla, ritualeilla ja koneilla, jotka palkitsevat harkittua tutkimusta."),image:diamond,categories:["Mining","Equipment"],minecraftVersions:["1.21.1","1.20.1"],loaders:["NeoForge"],latestVersion:"2.4.0",features:[L("Crystal-powered tools","Kristallilla toimivat työkalut"),L("Progressive ore tiers","Vaiheittaiset malmityöt"),L("Underground structures","Maanalaiset rakennelmat"),L("Configurable world generation","Mukautettavissa maailmangeneraatio")],releases:[release("2.4.0","1.21.1","NeoForge","2026-08-28",[["Added resonant drills","Lisätty resonanssiperforaatot"],["Rebalanced crystal seams","Tasapainotettu kristalimalmien esiintyminen"]]),release("2.3.2","1.20.1","NeoForge","2026-06-12",[["Fixed server-side recipe sync","Korjattu palvelimen puolen reseptien synkronointi"]])]},{slug:"dimensional-machines",name:"Dimensional Machines",tagline:L("Industrial automation with one foot in another world.","Teollinen automaatio, toinen jalka toisessa ulottuvuudessa."),shortDescription:L("Compact machines, energy networks, and portal-powered automation.","Kompaktit koneet, energiaverkostot ja portteilla toimiva automaatio."),description:L("Build clean production lines around modular machines, route energy between dimensions, and scale from a tiny workshop to a portal-powered factory.","Rakenna selkeitä tuotantolinjoja modulaaristen koneiden ympärille, ohjaa energiaa ulottuvuuksien välillä ja laajene pienestä ateljeesta portilla voitetuun tehtaaseen."),image:tech,categories:["Technology","Automation"],minecraftVersions:["1.21.1"],loaders:["NeoForge","Fabric"],latestVersion:"1.8.1",features:[L("Modular processing","Modulaarinen käsittely"),L("Cross-dimensional energy","Ulottuvuuksien välinen energia"),L("Smart storage","Älykäs varastointi"),L("JEI-compatible recipes","JEI-yhteensopivat reseptit")],releases:[release("1.8.1","1.21.1","NeoForge","2026-08-19",[["Improved machine throughput","Parannettu koneiden läpimeno"],["Added energy diagnostics","Lisätty energian seuranta"]]),release("1.8.0","1.21.1","Fabric","2026-08-17",[["Initial Fabric release","Ensimmäinen Fabric-julkaisu"]])]},{slug:"emerald-frontiers",name:"Emerald Frontiers",tagline:L("A strange green horizon beyond the Overworld.","Outo vihreä horisontti Pinnamaailman takana."),shortDescription:L("A dimension mod filled with floating ruins, rails, and luminous biomes.","Ulottuvuusmod, täynnä leijuvia raunioita, ratoja ja kirkkaita biomeja."),description:L("Step through an ancient portal into interconnected islands, ruined towers, and biomes built for long-form exploration and discovery.","Astu antiikin portin läpi toisiinsa liittyville saarille, tuhoutuneille torneille ja biomeille, jotka on suunniteltu pitkäkestoiseen tutkimukseen ja löytämiseen."),image:explore,categories:["Dimensions","Exploration"],minecraftVersions:["1.21.1"],loaders:["NeoForge"],latestVersion:"0.9.0",features:[L("New dimension","Uusi ulottuvuus"),L("Six atmospheric biomes","Kuusi tunnelmallista biomea"),L("Generated ruins","Generoidut raunion"),L("Custom ambient soundscape","Mukautettavat ympäristöäänet")],releases:[{version:"0.9.0",minecraftVersion:"1.21.1",loader:"NeoForge",releaseType:"beta",releaseDate:"2026-08-03",downloadUrl:"#download",changelog:[L("Public beta","Julkinen beeta"),L("Added the Verdant Citadel","Lisätty Verdant Citadel")]}]}];
-export const allReleases=mods.flatMap(mod=>mod.releases.map(release=>({mod,release}))).sort((a,b)=>b.release.releaseDate.localeCompare(a.release.releaseDate));
+import type { Mod } from "../types/mod";
+import crocodile from "../assets/mods/new-mobs/new-mobs-crocodile.png";
+import bloop from "../assets/mods/new-mobs/new-mobs-bloop.png";
+import eagle from "../assets/mods/new-mobs/new-mobs-eagle.png";
+import giraffe from "../assets/mods/new-mobs/new-mobs-giraffe.png";
+import lion from "../assets/mods/new-mobs/new-mobs-lion.png";
+import snake from "../assets/mods/new-mobs/new-mobs-snake.png";
+import tiger from "../assets/mods/new-mobs/new-mobs-tiger.png";
+import zebra from "../assets/mods/new-mobs/new-mobs-zebra.png";
+import rubyIcon from "../assets/mods/ruby-items/ruby-items-pack-icon.png";
+import redstoneBosses from "../assets/mods/redstone-mutant-bosses.png";
+
+const L = (en: string, fi: string) => ({ en, fi });
+
+export const mods: Mod[] = [
+  {
+    slug: "new-mobs",
+    name: "New Mobs",
+    tagline: L("Eight new creatures bring the wild side of Minecraft Bedrock to life.", "Kahdeksan uutta eläintä herättävät Minecraft Bedrockin luonnon eloon."),
+    shortDescription: L("Crocodiles, big cats, savanna wildlife, snakes, eagles, and the giant BLOOP sea monster.", "Krokotiileja, suurkissoja, savannin eläimiä, käärmeitä, kotkia ja jättimäinen BLOOP-merihirviö."),
+    description: L("New Mobs fills jungles, savannas, skies, and oceans with eight custom creatures. Meet crocodiles, zebras, tigers, lions, snakes, giraffes, eagles, and the enormous BLOOP—each with its own model, behavior, sounds, spawn rules, and loot.", "New Mobs täyttää viidakot, savannit, taivaan ja meret kahdeksalla omalla eläimellä. Tapaa krokotiileja, seeproja, tiikereitä, leijonia, käärmeitä, kirahveja, kotkia ja valtava BLOOP—jokaisella on oma malli, käyttäytyminen, äänet, syntymissäännöt ja saalis."),
+    image: crocodile,
+    categories: ["Creatures", "Exploration"],
+    minecraftVersions: ["Bedrock 1.21.20+"],
+    loaders: ["Bedrock"],
+    latestVersion: "1.25.4",
+    features: [
+      L("Eight custom creatures", "Kahdeksan omaa eläintä"),
+      L("Natural biome spawning", "Luonnollinen syntyminen biomeissa"),
+      L("Unique animations and sounds", "Omat animaatiot ja äänet"),
+      L("Custom behavior and loot", "Oma käyttäytyminen ja saalis"),
+    ],
+    screenshots: [
+      { src: crocodile, alt: L("Crocodile in a lush Minecraft jungle", "Krokotiili vehreässä Minecraft-viidakossa") },
+      { src: bloop, alt: L("The BLOOP sea monster underwater", "BLOOP-merihirviö veden alla") },
+      { src: tiger, alt: L("Tiger standing in jungle terrain", "Tiikeri viidakkomaastossa") },
+      { src: lion, alt: L("Lion seen from above in tall grass", "Leijona ylhäältä kuvattuna pitkässä ruohossa") },
+      { src: giraffe, alt: L("Giraffe in a Minecraft savanna", "Kirahvi Minecraft-savannilla") },
+      { src: zebra, alt: L("A group of zebras in tall grass", "Seepraryhmä pitkässä ruohossa") },
+      { src: snake, alt: L("Bright green snake hiding in grass", "Kirkkaanvihreä käärme piilossa ruohossa") },
+      { src: eagle, alt: L("Eagle flying high in the sky", "Kotka lentämässä korkealla taivaalla") },
+    ],
+    releases: [
+      {
+        version: "1.25.4",
+        minecraftVersion: "Bedrock 1.21.20+",
+        loader: "Bedrock",
+        releaseType: "stable",
+        releaseDate: "2026-09-20",
+        downloadUrl: "/downloads/new-mobs-bedrock-1.25.4.mcaddon",
+        changelog: [L("First public release", "Ensimmäinen julkinen julkaisu"), L("Eight creatures with custom models, sounds, spawning, and behavior", "Kahdeksan eläintä omilla malleilla, äänillä, syntymisellä ja käyttäytymisellä")],
+      },
+    ],
+  },
+  {
+    slug: "ruby-items",
+    name: "Ruby Items",
+    tagline: L("Mine ruby ore and forge a complete new equipment tier.", "Louhi rubiinimalmia ja valmista kokonainen uusi varustetaso."),
+    shortDescription: L("Ruby ore, tools, weapons, armor, storage blocks, and crafting recipes for Minecraft Bedrock.", "Rubiinimalmia, työkaluja, aseita, haarniskoja, säilytyslohkoja ja reseptejä Minecraft Bedrockiin."),
+    description: L("Ruby Items adds ruby and deepslate ruby ore alongside a full equipment set: sword, spear, pickaxe, axe, shovel, hoe, armor, and a ruby storage block. Every item includes original ruby-colored pixel art and dedicated crafting recipes.", "Ruby Items lisää rubiini- ja syvärubiinimalmin sekä täydellisen varustesetin: miekan, keihään, hakun, kirveen, lapion, kuokan, haarniskan ja rubiinisäilytyslohkon. Jokaisella esineellä on oma rubiininvärinen pikseligrafiikka ja valmistusresepti."),
+    image: rubyIcon,
+    categories: ["Mining", "Equipment"],
+    minecraftVersions: ["Bedrock 1.21.130+"],
+    loaders: ["Bedrock"],
+    latestVersion: "1.1.35",
+    features: [
+      L("Ruby and deepslate ruby ore", "Rubiini- ja syvärubiinimalmi"),
+      L("Complete tool and weapon set", "Täysi työkalu- ja asesetti"),
+      L("Full ruby armor set", "Täysi rubiinihaarniska"),
+      L("Storage block and recipes", "Säilytyslohko ja reseptit"),
+    ],
+    releases: [
+      {
+        version: "1.1.35",
+        minecraftVersion: "Bedrock 1.21.130+",
+        loader: "Bedrock",
+        releaseType: "stable",
+        releaseDate: "2026-08-30",
+        downloadUrl: "/downloads/ruby-items-bedrock-1.1.35.mcaddon",
+        changelog: [L("Ruby equipment release", "Rubiinivarusteiden julkaisu"), L("Added ores, tools, weapons, armor, storage block, and recipes", "Lisätty malmit, työkalut, aseet, haarniska, säilytyslohko ja reseptit")],
+      },
+    ],
+  },
+  {
+    slug: "redstone-mutant-bosses",
+    name: "Redstone Mutant Bosses",
+    tagline: L("Challenge three powerful bosses, from the Mutant to the Wither Storm.", "Kohtaa kolme voimakasta pomoa mutantista Wither Stormiin."),
+    shortDescription: L("Battle the Mutant, Redstone Golem, and two stages of the Wither Storm.", "Taistele mutanttia, Redstone Golemia ja Wither Stormin kahta vaihetta vastaan."),
+    description: L("Redstone Mutant Bosses brings major encounters to Minecraft Bedrock: face the Mutant, summon the Redstone Golem, and awaken the Wither Storm as it grows through two stages. The Mutant drops green hands that grant Strength when used. FLY gear makes nearby mobs within 10 blocks teleport upward and then fall. The add-on also includes a redstone cannon, boss rewards, custom animations, and sounds.", "Redstone Mutant Bosses tuo Minecraft Bedrockiin suuria taisteluita: kohtaa mutantti, kutsu Redstone Golem ja herätä Wither Storm, joka kasvaa kahden vaiheen kautta. Mutantti pudottaa vihreät kädet, jotka antavat käytettäessä Voima-tehosteen. FLY-varusteet teleportoivat 10 lohkon säteellä olevat mobit ylös, minkä jälkeen ne putoavat. Lisäosa sisältää myös redstone-tykin, pomopalkintoja, omia animaatioita ja ääniä."),
+    image: redstoneBosses,
+    categories: ["Bosses", "Combat"],
+    minecraftVersions: ["Bedrock 1.26.60+"],
+    loaders: ["Bedrock"],
+    latestVersion: "1.18.0",
+    features: [
+      L("Mutant boss encounter", "Mutanttipomon kohtaaminen"),
+      L("Green hands dropped by the Mutant grant Strength", "Mutantin pudottamat vihreät kädet antavat Voima-tehosteen"),
+      L("Summonable Redstone Golem", "Kutsuttava Redstone Golem"),
+      L("Wither Storm with two stages", "Kaksivaiheinen Wither Storm"),
+      L("FLY gear lifts nearby mobs within 10 blocks, then drops them", "FLY-varusteet nostavat lähellä olevat mobit ylös 10 lohkon säteellä ja pudottavat ne"),
+    ],
+    screenshots: [
+      { src: redstoneBosses, alt: L("The Mutant and Redstone Golem face the Wither Storm in a ruined Minecraft world", "Mutantti ja Redstone Golem kohtaavat Wither Stormin raunioituneessa Minecraft-maailmassa") },
+    ],
+    releases: [
+      {
+        version: "1.18.0",
+        minecraftVersion: "Bedrock 1.26.60+",
+        loader: "Bedrock",
+        releaseType: "stable",
+        downloadUrl: "/downloads/redstone-mutant-bosses-1.18.0.mcaddon",
+        changelog: [L("Adds the Mutant, Redstone Golem, and two Wither Storm stages", "Lisää mutantin, Redstone Golemin ja Wither Stormin kaksi vaihetta"), L("Includes boss rewards, redstone cannon, and FLY equipment", "Sisältää pomopalkinnot, redstone-tykin ja FLY-varusteet")],
+      },
+    ],
+  },
+];
+
+export const allReleases = mods.flatMap((mod) => mod.releases.map((release) => ({ mod, release }))).sort((a, b) => (b.release.releaseDate ?? "").localeCompare(a.release.releaseDate ?? ""));
